@@ -923,11 +923,11 @@ of high-level signing-schema choices that matter the most.
 
 .. table:: Profile Version Encoding
 
-  +---------+-----------+------+--------+-------------------+-------------------+-------------------+-------------------+
-  | 63:56   | 55:10     | 9    | 8      | 7:6               | 5:4               | 3:2               | 1:0               |
-  +=========+===========+======+========+===================+===================+===================+===================+
-  | Version | reserved0 | RELRO| Strict | Proc Ind Inst Key | Proc Ind Data Key | Proc Dep Inst Key | Proc Dep Data Key |
-  +---------+-----------+------+--------+-------------------+-------------------+-------------------+-------------------+
+  +---------+-----------+------+--------+-----------------+-----------------+----------------+----------------+
+  | 63:56   | 55:10     | 9    | 8      | 7:6             | 5:4             | 3:2            | 1:0            |
+  +=========+===========+======+========+=================+=================+================+================+
+  | Version | reserved0 | RELRO| Strict | Global Code Key | Global Data Key | Local Code Key | Local Data Key |
+  +---------+-----------+------+--------+-----------------+-----------------+----------------+----------------+
 
 * ``Version`` is the profile version number. Only version 1 is
   defined.
@@ -944,23 +944,26 @@ of high-level signing-schema choices that matter the most.
   function pointers to a non-function pointer type such as void* or
   intptr_t cannot use ``Strict``.
 
-* ``Proc Ind Inst Key`` is the process-independent instruction
+* ``Global Code Key`` is the global (AKA process-independent) code
   key. Default value of ``APIA``.
 
-* ``Proc Ind Data Key`` is the process-independent data key. Default
-  value of ``APDA``.
+* ``Global Data Key`` is the global (AKA process-independent) data
+  key. Default value of ``APDA``.
 
-* ``Proc Dep Inst Key`` is the process-dependent instruction
+* ``Local Code Key`` is the local (AKA process-dependent) instruction
   key. Default value of ``APIB``.
 
-* ``Proc Dep Data Key`` is the process-dependent data key. Default
-  value of ``APDB``.
+* ``Local Data Key`` is the local (AKA process-dependent) data
+  key. Default value of ``APDB``.
 
 The encoding for the keys is the same as in `Encoding the signing schema`_.
 
 The terms process-independent and process-dependent are defined in
-`Arm64E`_. In practice the process-dependent key is used for signing
-pointers that are local to the function, such as the return address.
+`Arm64E`_.
+
+In the PAuthABI the choice of which pointers are signed by the global
+or local key is fixed, however a platform can choose which of the
+hardware keys is associated with global or local.
 
 Default Marking Schema
 ----------------------
