@@ -887,21 +887,23 @@ of two values, both of which must be present.
 
 .. table:: Reserved id
 
-    +-------------------+-----------------------+
-    | Platform          | Hex value             |
-    +===================+=======================+
-    | Invalid           | 0x0                   |
-    +-------------------+-----------------------+
-    | Baremetal Profile | 0x1                   |
-    +-------------------+-----------------------+
-    | Linux Profile     | 0x2                   |
-    +-------------------+-----------------------+
-    | LLVM Linux        | 0x10000002            |
-    +-------------------+-----------------------+
-    | Private Mask      | 0xf000000000000000    |
-    +-------------------+-----------------------+
+    +----------------------+-----------------------+
+    | Platform             | Hex value             |
+    +======================+=======================+
+    | Invalid              | 0x0                   |
+    +----------------------+-----------------------+
+    | Baremetal Profile    | 0x1                   |
+    +----------------------+-----------------------+
+    | Linux Profile        | 0x2                   |
+    +----------------------+-----------------------+
+    | LLVM Linux           | 0x10000002            |
+    +----------------------+-----------------------+
+    | Private Mask         | 0xff00000000000000    |
+    +----------------------+-----------------------+
+    | Private GOT Key Mask | 0x8000000000000000    |
+    +----------------------+-----------------------+
 
-All bits included in the Private Mask are reserved for platforms
+All bits included in the ``Private Mask`` are reserved for platforms
 outside of the vendor list. No reserved ``platform identifier`` will
 be allocated by the ABI in this range.
 
@@ -909,6 +911,12 @@ be allocated by the ABI in this range.
   schema used by the ELF file. The meaning of the value is determined
   by the platform vendor identified by the ``platform identifier``
   above.
+
+If the ``Private GOT Key Mask`` bit is set for a ``platform
+identifier`` in the ``Private Mask`` range, then the bottom 8-bits of
+the ``version number`` encode the keys using the ``Profile
+signing-schema`` below. The static-linker will sign the GOT entries
+using the Global Code Key and Global Data Key.
 
 The tuple of (``platform identifier``, ``version number``) equal to
 (0,0) is reserved to mean an ELF file incompatible with the PAuth ABI
