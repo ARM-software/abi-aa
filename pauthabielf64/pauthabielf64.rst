@@ -887,21 +887,21 @@ of two values, both of which must be present.
 
 .. table:: Reserved id
 
-    +----------------------+-----------------------+
-    | Platform             | Hex value             |
-    +======================+=======================+
-    | Invalid              | 0x0                   |
-    +----------------------+-----------------------+
-    | Baremetal Profile    | 0x1                   |
-    +----------------------+-----------------------+
-    | Linux Profile        | 0x2                   |
-    +----------------------+-----------------------+
-    | LLVM Linux           | 0x10000002            |
-    +----------------------+-----------------------+
-    | Private Mask         | 0xff00000000000000    |
-    +----------------------+-----------------------+
-    | Private GOT Key Mask | 0x8000000000000000    |
-    +----------------------+-----------------------+
+    +-----------------------+-----------------------+
+    | Platform              | Hex value             |
+    +=======================+=======================+
+    | Invalid               | 0x0                   |
+    +-----------------------+-----------------------+
+    | Baremetal Profile     | 0x1                   |
+    +-----------------------+-----------------------+
+    | Linux Profile         | 0x2                   |
+    +-----------------------+-----------------------+
+    | LLVM Linux            | 0x10000002            |
+    +-----------------------+-----------------------+
+    | Private Mask          | 0x3f00000000000000    |
+    +-----------------------+-----------------------+
+    | Private Key Mask      | 0xc000000000000000    |
+    +-----------------------+-----------------------+
 
 All bits included in the ``Private Mask`` are reserved for platforms
 outside of the vendor list. No reserved ``platform identifier`` will
@@ -912,11 +912,17 @@ be allocated by the ABI in this range.
   by the platform vendor identified by the ``platform identifier``
   above.
 
-If the ``Private GOT Key Mask`` bit is set for a ``platform
-identifier`` in the ``Private Mask`` range, then the bottom 8-bits of
-the ``version number`` encode the keys using the ``Profile
-signing-schema`` below. The static-linker will sign the GOT entries
-using the Global Code Key and Global Data Key.
+The ``Private Key Mask`` contains two flag bits:
+
+.. table:: Key Mask bits
+
+    +--------------------+-------------------------------------------------------------------------+
+    | Bit                | Meaning                                                                 |
+    +====================+=========================================================================+
+    | 0x8000000000000000 | Keys are encoded in ``version number`` as ``Profile Version Encoding``. |
+    +--------------------+-------------------------------------------------------------------------+
+    | 0x4000000000000000 | The static-linker must sign GOT entries using global code and data keys |
+    +--------------------+-------------------------------------------------------------------------+
 
 The tuple of (``platform identifier``, ``version number``) equal to
 (0,0) is reserved to mean an ELF file incompatible with the PAuth ABI
